@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'model/recipe.dart';
- 
+import 'model/recipe-detail.dart';
+
 void main() {
   runApp(const RecipeApp());
 }
@@ -52,6 +53,7 @@ class _MyHomePageState extends State<MyHomePage> {
           itemBuilder: (BuildContext context, int index) {
               return buildRecipeCard(Recipe.samples[index]);
           },
+          
           itemCount: Recipe.samples.length
         ),
       )),
@@ -59,17 +61,28 @@ class _MyHomePageState extends State<MyHomePage> {
   }
  
   Widget buildRecipeCard(Recipe recipe) {
-    return Card(
-      child: Column(
-        children: <Widget>[
-          Image(image: AssetImage(recipe.imgUrl)),
-          Text(recipe.imgLabel),
-        ],
+    return GestureDetector(
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => RecipeDetail(recipe: recipe),
       ),
     );
- 
+  },
+  child: Card(
+    child: Column(
+      children: [
+        Image.asset(recipe.title),
+        Padding(
+          padding: const EdgeInsets.all(8),
+          child: Text(recipe.image),
+        ),
+      ],
+    ),
+  ),
+);
   }
 }
-       
  
  
